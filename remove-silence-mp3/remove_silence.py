@@ -17,7 +17,9 @@ def run(cmd, capture_output=False):
         cmd, 
         check=True, 
         capture_output=capture_output, 
-        text=True
+        text=True,
+        encoding="utf-8",
+        errors="replace"
     )
     if capture_output:
         return result.stdout
@@ -42,7 +44,8 @@ def detect_silence(input_path, silence_duration=2.0, silence_threshold=-30):
         cmd,
         capture_output=True,
         text=True,
-        stderr=subprocess.STDOUT
+        encoding="utf-8",
+        errors="replace"
     )
     
     # استخراج نقاط شروع و پایان سکوت
@@ -74,7 +77,8 @@ def get_audio_duration(input_path):
         "-of", "default=noprint_wrappers=1:nokey=1",
         input_path
     ]
-    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, check=True,
+                                encoding="utf-8", errors="replace")
     return float(result.stdout.strip())
 
 
@@ -130,6 +134,9 @@ def remove_silence(input_path, silence_duration=2.0):
     if current_pos < total_duration:
         segments.append((current_pos, total_duration))
     
+    # حذف بخش‌های خیلی کوتاه/خالی (مثلاً سکوت تا انتهای فایل)
+    segments = [(s, e) for (s, e) in segments if (e - s) > 0.05]
+
     if not segments:
         print("تمام فایل سکوت است!")
         sys.exit(1)

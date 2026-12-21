@@ -17,7 +17,8 @@ def run(cmd):
 def media_duration_seconds(input_path):
     """Get media duration in seconds using ffmpeg (ffprobe is not bundled)."""
     cmd = [get_ffmpeg(), "-i", input_path]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace")
     for line in (result.stderr or "").splitlines():
         m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", line)
         if m:

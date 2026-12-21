@@ -44,6 +44,16 @@ def setup_context_menu_log():
     if _LOG_FILE is not None:
         return
     try:
+        # Harden console output: never crash on non-ASCII (e.g. Persian) prints
+        # when stdout/stderr is a pipe with a legacy code page (cp1252).
+        for stream in (sys.stdout, sys.stderr):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+    except Exception:
+        pass
+    try:
         root = _project_root()
         log_path = root / "context_menu.log"
         _LOG_FILE = open(log_path, "a", encoding="utf-8")

@@ -105,6 +105,8 @@ def convert_mp4_to_mp3(mp4_path: str, quality: str = "high") -> None:
             command,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
         log(f"ffmpeg return code: {result.returncode}")
