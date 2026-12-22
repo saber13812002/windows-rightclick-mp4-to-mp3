@@ -25,3 +25,10 @@ context_menu.log
 # OS
 Thumbs.db
 .DS_Store
+
+# Python runtime artifacts
+__pycache__/
+*.pyc
+
+# Runtime logs
+debug.log
